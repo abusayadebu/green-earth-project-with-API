@@ -3,6 +3,28 @@
 const categoriesContainer = document.getElementById("categoriesContainer")
 // catch the allTreesContainer
 const allTreesContainer = document.getElementById("allTreesContainer");
+// catch the loading spinner
+const loadingSpinner = document.getElementById("loadingSpinner")
+// catch the allTreesBtn
+const allTreesBtn = document.getElementById("allTreesBtn")
+
+
+// common functions
+// show loading
+function showLoading(){
+    loadingSpinner.classList.remove("hidden")
+    loadingSpinner.classList.add("flex")
+    // allTreesContainer.innerHTML = "";
+}
+
+// hide loading
+function hideLoading(){
+    loadingSpinner.classList.add("hidden")
+    loadingSpinner.classList.remove("flex")
+}
+
+
+
 
 // loadCategories
 async function loadCategories(){
@@ -16,20 +38,75 @@ async function loadCategories(){
         const btn = document.createElement("button")
         btn.className = "btn btn-outline w-full"
         btn.innerText = category.category_name
+        btn.onclick = () => selectCategory(category.id, btn) 
+
         categoriesContainer.appendChild(btn)
     })
 }
 
+// selectCategory btn function
+async function selectCategory(categoryId, btn){
+    console.log(categoryId);
+    console.log(btn);
+    // showLoading()
+
+    // catch all button first and remove style
+    const allBtns = document.querySelectorAll("#categoriesContainer button, #allTreesBtn")
+    allBtns.forEach(btn => {
+        btn.classList.remove("btn-success")
+        btn.classList.add("btn-outline")
+    })
+
+    // add the color on active btn
+    btn.classList.add("btn-success")
+    btn.classList.remove("btn-outline")
+
+    // show the category based data
+    const res = await fetch(`https://openapi.programming-hero.com/api/category/${categoryId}`)
+    const data = await res.json()
+    displayPlants(data.plants)
+
+}
+
+// allTrees btn function
+allTreesBtn.addEventListener("click", () => {
+    // catch all button first and remove style
+    const allBtns = document.querySelectorAll("#categoriesContainer button, #allTreesBtn")
+    allBtns.forEach(btn => {
+        btn.classList.remove("btn-success")
+        btn.classList.add("btn-outline")
+    })
+
+    // add the color on active btn
+    allTreesBtn.classList.add("btn-success")
+    allTreesBtn.classList.remove("btn-outline")
+    loadPlants()
+})
+
+
+
 
 // Load Plants
 async function loadPlants(){
+    // loadingSpinner show
+    showLoading()
     const res = await fetch ("https://openapi.programming-hero.com/api/plants")
     const data = await res.json();
-    console.log(data);
+    displayPlants(data.plants)
+    // console.log(data);
+    // loading spinner hide
+    hideLoading()
 
+}
+
+
+// display plants
+function displayPlants(plants){
+        // first clear the alltrees Container 
+        allTreesContainer.innerHTML = "";
     // loop the plants and show at the all trees
-    data.plants.forEach(plant =>{
-        console.log(plant);
+    plants.forEach(plant => {
+        // console.log(plant);
 
         // create card first
         const card = document.createElement("div")
@@ -48,13 +125,13 @@ async function loadPlants(){
 
     <h2 class="card-title">${plant.name}</h2>
 
-    <p class="text-start flex-grow">
+    <p class="text-start line-clamp-2 flex-grow">
       ${plant.description}
     </p>
 
     <div class="card-actions justify-between mt-3">
       <div class="badge bg-green-200 text-green-600">${plant.category}</div>
-      <div class="badge font-bold">${plant.price}</div>
+      <div class="badge font-bold text-green-500">${plant.price}</div>
     </div>
 
     <button class="btn bg-green-500 text-white w-full mt-auto rounded-full">
@@ -73,7 +150,6 @@ async function loadPlants(){
 }
 
 loadPlants()
-
 
 
 loadCategories();

@@ -25,7 +25,7 @@
             <div class="col-span-3 shadow-xl p-5 rounded-sm">
                 <h2 class="font-bold text-2xl">Categories</h2>
                 <!-- btn div -->
-                 <div class="space-y-3">
+                 <div class="space-y-3 sticky top-8">
                     <button class="btn btn-success w-full mt-5" id="allTreesBtn">All Trees</button>
 
                     <!-- categories container -->
@@ -38,6 +38,10 @@
             <!-- trees container-->
             <div id="allTreesContainer" class="col-span-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 shadow-xl p-4">
 
+                <!-- loading spinner -->
+                 <div id="loadingSpinner" class="h-[60vh] w-full mx-auto hidden justify-center items-center">
+                    <span class="loading loading-spinner loading-xl"></span>
+                 </div>
             </div>
 
             <!-- cart -->
