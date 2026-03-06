@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Earth</title>
+    <!-- tailwind and daisyUi cdn -->
+     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+    <!-- header -->
+     <header>
+
+     </header>
+
+     <!-- main  -->
+      <main class="container mx-auto text-center">
+        <h2 class="text-green-500 text-4xl font-bold">Choose Your Trees</h2>
+
+        <!-- -->
+        <section class="grid grid-cols-12 gap-8 mt-8">
+            <!-- categories -->
+            <div class="col-span-3 shadow-xl p-5 rounded-sm">
+                <h2 class="font-bold text-2xl">Categories</h2>
+                <!-- btn div -->
+                 <div class="space-y-3">
+                    <button class="btn btn-success w-full mt-5" id="allTreesBtn">All Trees</button>
+
+                    <!-- categories container -->
+                     <section id="categoriesContainer" class="space-y-3">
+                        <!-- categories btn will be show dynamically here -->
+                     </section>
+                 </div>
+            </div>
+            
+            <!-- trees -->
+            <div class="col-span-6 border border-blue-500">
+                Trees
+            </div>
+
+            <!-- cart -->
+            <div class="col-span-3 border border-red-500">
+                Cart
+            </div>
+        </section>
+
+
+      </main>
+
+
+      <!-- footer -->
+      <footer>
+
+      </footer>
+
+      <!-- script file -->
+       <script src="./script.js"></script>
+</body>
+</html>
