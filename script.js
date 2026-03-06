@@ -8,6 +8,19 @@ const loadingSpinner = document.getElementById("loadingSpinner")
 // catch the allTreesBtn
 const allTreesBtn = document.getElementById("allTreesBtn")
 
+// catch the product modal
+const treeDetailsModal = document.getElementById("tree-details-modal")
+
+
+
+// catch all the modal data by id 
+const modalTitle = document.getElementById("modalTitle")
+const modalImage = document.getElementById("modalImage")
+const modalDescription = document.getElementById("modalDescription")
+const modalCategory = document.getElementById("modalCategory")
+const modalPrice = document.getElementById("modalPrice")
+
+
 
 // common functions
 // show loading
@@ -123,7 +136,7 @@ function displayPlants(plants){
 
   <div class="card-body p-3 flex flex-col flex-grow">
 
-    <h2 class="card-title">${plant.name}</h2>
+    <h2 class="card-title cursor-pointer hover:text-blue-500" onclick="openTreeModals(${plant.id})">${plant.name}</h2>
 
     <p class="text-start line-clamp-2 flex-grow">
       ${plant.description}
@@ -149,7 +162,25 @@ function displayPlants(plants){
     })
 }
 
+
+// load modal function
+async function openTreeModals(treeId){
+   console.log(treeId);
+    const res = await fetch (`https://openapi.programming-hero.com/api/plant/${treeId}`)
+    const data = await res.json()
+    const plantDetails = data.plants;
+    modalTitle.textContent = plantDetails.name
+    modalImage.src = plantDetails.image
+    modalDescription.textContent = plantDetails.description
+    modalCategory.textContent = plantDetails.category
+    modalPrice.textContent = plantDetails.price
+
+
+   treeDetailsModal.showModal();
+}
+
+
+
+
 loadPlants()
-
-
 loadCategories();
